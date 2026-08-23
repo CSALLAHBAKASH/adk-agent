@@ -1,8 +1,16 @@
-from google.adk.agents.llm_agent import Agent
+from google.adk import Agent, Workflow
 
-root_agent = Agent(
-    model='gemini-3.5-flash',
-    name='root_agent',
-    description='A helpful assistant for user questions.',
-    instruction='Answer user questions to the best of your knowledge',
+generate_fruit_agent = Agent(
+    name="generate_sql",
+    instruction="Generate sql scritp with correct format for given task",
+)
+
+generate_benefit_agent = Agent(
+    name="validate_sql",
+    instruction="Validate sql if it is correct and meaningful.",
+)
+
+root_agent = Workflow(
+    name="root_agent",
+    edges=[("START", generate_fruit_agent, generate_benefit_agent)],
 )
